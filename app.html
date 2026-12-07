@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf9f7">
+<title>Free Christian Bible &amp; Devotional App | Rise City</title><meta name="description" content="Explore the free Rise City web app for Bible reading, daily Christian devotionals, guided prayer and spiritual growth resources."><link rel="canonical" href="https://risecity.now/app.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Free Christian Bible &amp; Devotional App | Rise City"><meta property="og:description" content="Explore the free Rise City web app for Bible reading, daily Christian devotionals, guided prayer and spiritual growth resources."><meta property="og:url" content="https://risecity.now/app.html"><meta property="og:image" content="https://risecity.now/assets/rise-city-social.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+<style>.rise-app-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1.5rem;margin:2rem 0}.rise-app-features article{border-top:1px solid var(--rule);padding:1.25rem 0}.rise-app-features h3{font-family:var(--serif);font-size:1.4rem;margin:0 0 .5rem}.rise-app-intro{max-width:45rem;margin:1.25rem 0}.rise-app-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 0}.rise-app-nav a{text-decoration:underline;text-underline-offset:4px}.rise-app-hero{padding:clamp(3rem,9vw,8rem) 0}</style>
+<!-- RISE_ANALYTICS_BEGIN -->
+<script>
+/* Rise City opt-in web analytics. No journal, prayer, account or form data. */
+(() => {
+  'use strict';
+  const ID = 'G-ZJKFWPZF3H';
+  const HOST = location.hostname;
+  const APP = HOST === 'app.risecity.now';
+  if (HOST !== 'risecity.now' && HOST !== 'www.risecity.now' && !APP) return;
+  if (APP && (location.pathname !== '/' && location.pathname !== '/index.html' || location.search || location.hash)) return;
+  const KEY = 'rise_analytics_consent_v1';
+  const SAFE_URL = location.origin + (APP ? '/' : location.pathname);
+  const TITLE = APP ? 'Rise City Web App' : "Free Christian Bible & Devotional App | Rise City";
+  const EVENTS = new Set(['coffee_booking_click','bible_study_click','app_launch_click','event_registration_click','app_download_click']);
+  let started = false;
+  let granted = false;
+  function read() { try { return localStorage.getItem(KEY); } catch (_) { return null; } }
+  function save(value) { try { localStorage.setItem(KEY, value); } catch (_) {} }
+  function tag() { window.dataLayer.push(arguments); }
+  function enable() {
+    granted = true;
+    window['ga-disable-' + ID] = false;
+    if (started) { tag('consent','update',{analytics_storage:'granted'}); return; }
+    started = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || tag;
+    tag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    tag('consent','update',{analytics_storage:'granted'});
+    tag('set',{page_location:SAFE_URL,page_title:TITLE,page_referrer:'',allow_google_signals:false,allow_ad_personalization_signals:false});
+    tag('js',new Date());
+    tag('config',ID,{send_page_view:false,cookie_domain:'auto',allow_google_signals:false,allow_ad_personalization_signals:false,page_location:SAFE_URL,page_title:TITLE,page_referrer:'',ignore_referrer:true});
+    tag('event','page_view',{page_location:SAFE_URL,page_title:TITLE,page_referrer:''});
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(script);
+  }
+  function disable() {
+    granted = false;
+    window['ga-disable-' + ID] = true;
+    if (started) tag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    // Delete standard GA cookies on this host and its parent domain.
+    document.cookie.split(';').map(c => c.trim().split('=')[0]).filter(k => /^_ga(?:_|$)/.test(k)).forEach(k => {
+      document.cookie = k + '=; Max-Age=0; Path=/; SameSite=Lax';
+      document.cookie = k + '=; Max-Age=0; Path=/; Domain=risecity.now; SameSite=Lax';
+    });
+  }
+  function init() {
+    const root = document.createElement('div');
+    root.style.cssText = 'position:fixed;bottom:calc(12px + env(safe-area-inset-bottom, 0px));right:12px;max-width:calc(100vw - 24px);z-index:2147483000;font:14px/1.5 system-ui,sans-serif;color:#111';
+    const panel = document.createElement('section');
+    panel.setAttribute('aria-label','Analytics preferences');
+    panel.style.cssText = 'background:#fff;color:#111;padding:16px;border:1px solid #ccc;border-radius:12px;box-shadow:0 4px 20px #0002;max-width:340px;';
+    const heading = document.createElement('strong'); heading.textContent = 'Analytics preferences';
+    const message = document.createElement('p'); message.textContent = 'Allow optional Google Analytics to help us improve Rise City? You can change your choice at any time.';
+    message.style.margin = '8px 0 12px';
+    const buttons = document.createElement('div'); buttons.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+    function button(label,fn) { const b=document.createElement('button'); b.type='button'; b.textContent=label; b.style.cssText='font:inherit;cursor:pointer;padding:8px 12px;border:1px solid #777;border-radius:8px;background:white;color:#111'; b.addEventListener('click',fn); return b; }
+    const prefs=button('Analytics preferences',()=>{panel.hidden=false;prefs.hidden=true;});
+    prefs.style.fontSize='12px';
+    function choose(yes) { save(yes?'yes':'no'); if(yes) enable(); else disable(); panel.hidden=true;prefs.hidden=false; }
+    buttons.append(button('Decline',()=>choose(false)),button('Allow analytics',()=>choose(true)));
+    panel.append(heading,message,buttons);root.append(panel,prefs);document.body.append(root);
+    const state=read(); panel.hidden=state==='yes'||state==='no';prefs.hidden=!panel.hidden;
+    if(state==='yes') enable();else disable();
+    // Only manually annotated public website links, never arbitrary DOM text or URLs.
+    if (!APP) document.addEventListener('click',e=>{
+      if (!granted || !started || !(e.target instanceof Element)) return;
+      const link=e.target.closest('a[data-rise-analytics]');
+      if (!link) return;
+      const event=link.getAttribute('data-rise-analytics');
+      if (EVENTS.has(event)) tag('event',event,{page_location:SAFE_URL,page_title:TITLE,page_referrer:''});
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
+})();
+
+</script>
+<!-- RISE_ANALYTICS_END -->
+</head><body>
+<a class="skip-link" href="#main">Skip to content</a><div class="topline"><div class="wrap topbar-inner"><span>RISE UP AND WALK. ✳ ACTS 3:6</span><span>FAITH FOR EVERY DAY</span></div></div>
+<header><div class="wrap rise-app-nav"><a class="brand" href="index.html" aria-label="Rise City home"><img src="assets/rc-monogram.png" alt="" width="44"><span>RISE <strong>CITY</strong></span></a><nav aria-label="Main navigation"><a href="index.html">Home</a> &nbsp; <a href="connect.html">Connect</a></nav></div></header>
+<main id="main"><section class="rise-app-hero"><div class="wrap"><div class="section-kicker">THE RISE CITY APP / WALK WITH CHRIST</div><h1 class="display">FAITH FOR<br><span class="outline-word">EVERY DAY.</span></h1><p class="rise-app-intro">The Rise City app brings Bible reading, Christian devotionals, prayer and spiritual growth resources together in one place. Start your daily walk with Jesus wherever you are.</p><a class="btn btn-black" href="https://app.risecity.now/" data-rise-analytics="app_launch_click">Open the free web app <span aria-hidden="true">↗</span></a></div></section>
+<section class="section-pad" aria-labelledby="features"><div class="wrap"><h2 class="display" id="features">GROW IN<br><span class="outline-word">YOUR FAITH.</span></h2><div class="rise-app-features"><article><h3>Bible reading</h3><p>Read Scripture and explore Bible passages as part of your daily routine.</p></article><article><h3>Daily devotionals</h3><p>Find encouragement and reflection rooted in Scripture through Rise Daily.</p></article><article><h3>Prayer resources</h3><p>Discover guided prayer resources and make time for prayer.</p></article><article><h3>Spiritual growth</h3><p>Explore discipleship lessons and take your next step in your walk with Christ.</p></article></div><a class="text-link" href="connect.html">Get connected with Rise City <span aria-hidden="true">↗</span></a></div></section></main>
+<footer class="footer"><div class="wrap"><div class="footer-bottom"><span>RISE CITY • ACTS 3:6</span><span><a href="privacy-policy.html">PRIVACY</a> <a href="terms-of-use.html">TERMS</a> <a href="index.html">HOME</a></span></div></div></footer></body></html>
