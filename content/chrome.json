@@ -32,6 +32,10 @@
       {
         "label": "Our Mission",
         "url": "index.html#mission"
+      },
+      {
+        "label": "Explore the App",
+        "url": "app.html"
       }
     ],
     "cta_label": "Get Connected",
