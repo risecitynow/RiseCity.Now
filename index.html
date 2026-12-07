@@ -66,23 +66,17 @@
     });
   }
   function init() {
-    const root = document.createElement('div');
-    root.style.cssText = 'position:fixed;bottom:calc(12px + env(safe-area-inset-bottom, 0px));right:12px;max-width:calc(100vw - 24px);z-index:2147483000;font:14px/1.5 system-ui,sans-serif;color:#111';
-    const panel = document.createElement('section');
-    panel.setAttribute('aria-label','Analytics preferences');
-    panel.style.cssText = 'background:#fff;color:#111;padding:16px;border:1px solid #ccc;border-radius:12px;box-shadow:0 4px 20px #0002;max-width:340px;';
-    const heading = document.createElement('strong'); heading.textContent = 'Analytics preferences';
-    const message = document.createElement('p'); message.textContent = 'Allow optional Google Analytics to help us improve Rise City? You can change your choice at any time.';
-    message.style.margin = '8px 0 12px';
-    const buttons = document.createElement('div'); buttons.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
-    function button(label,fn) { const b=document.createElement('button'); b.type='button'; b.textContent=label; b.style.cssText='font:inherit;cursor:pointer;padding:8px 12px;border:1px solid #777;border-radius:8px;background:white;color:#111'; b.addEventListener('click',fn); return b; }
-    const prefs=button('Analytics preferences',()=>{panel.hidden=false;prefs.hidden=true;});
-    prefs.style.fontSize='12px';
-    function choose(yes) { save(yes?'yes':'no'); if(yes) enable(); else disable(); panel.hidden=true;prefs.hidden=false; }
-    buttons.append(button('Decline',()=>choose(false)),button('Allow analytics',()=>choose(true)));
-    panel.append(heading,message,buttons);root.append(panel,prefs);document.body.append(root);
-    const state=read(); panel.hidden=state==='yes'||state==='no';prefs.hidden=!panel.hidden;
-    if(state==='yes') enable();else disable();
+    const state = read();
+    if (state === 'yes') enable(); else disable();
+    // Preferences are available only within the privacy policy, never as an overlay.
+    const prefs = document.getElementById('rise-analytics-preferences');
+    if (prefs) {
+      const status = prefs.querySelector('[data-analytics-status]');
+      function refresh() { if (status) status.textContent = read() === 'yes' ? 'Analytics is enabled.' : 'Analytics is disabled.'; }
+      prefs.querySelector('[data-analytics-allow]').addEventListener('click', () => { save('yes'); enable(); refresh(); });
+      prefs.querySelector('[data-analytics-decline]').addEventListener('click', () => { save('no'); disable(); refresh(); });
+      refresh();
+    }
     // Only manually annotated public website links, never arbitrary DOM text or URLs.
     if (!APP) document.addEventListener('click',e=>{
       if (!granted || !started || !(e.target instanceof Element)) return;
