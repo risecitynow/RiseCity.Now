@@ -7,7 +7,8 @@
   'use strict';
   const pages = {
     events: {href:'events.html', label:'Events', showNav:true, showFooter:true},
-    give: {href:'give.html', label:'Give', showNav:true, showFooter:true}
+    give: {href:'give.html', label:'Give', showNav:true, showFooter:true},
+    app: {href:'app.html', label:'Explore the App', showNav:true, showFooter:false}
   };
   const ABOUT = 'meet-rich-and-kim.html';
   const DEFAULT_BOOKING = 'https://calendar.app.google/rResX4KfWwvQAiDc8';
@@ -302,11 +303,13 @@
       ensureAbout(nav, false);
       insertPage(nav, pages.events, false);
       insertPage(nav, pages.give, false);
+      insertPage(nav, pages.app, false);
     });
     document.querySelectorAll('#mobile-menu').forEach(nav => {
       ensureAbout(nav, true);
       insertPage(nav, pages.events, true);
       insertPage(nav, pages.give, true);
+      insertPage(nav, pages.app, true);
     });
     ensureFooter(pages.events);
     ensureFooter(pages.give);

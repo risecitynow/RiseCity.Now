@@ -152,7 +152,9 @@
       for(const sel of sels) all(sel).forEach(img=>{ if(img.tagName==='LINK') img.href=path; else img.src=path; });
     }
     const social=resolveAsset(images.social_preview);
-    if(social) all('meta[property="og:image"]').forEach(el=>el.setAttribute('content',social));
+    if(social && (location.pathname==='/' || /\/(?:index|beliefs)\.html$/.test(location.pathname))) {
+      try { const absolute=new URL(social,location.origin+'/').href; all('meta[property="og:image"]').forEach(el=>el.setAttribute('content',absolute)); } catch {}
+    }
     const contact=data.contact||{};
     const detail=one('#contact-details');
     if(detail) {
@@ -242,14 +244,17 @@
     if(!data||typeof data!=='object')return;
     const site=data.site||{};
     const beliefsPage=location.pathname.endsWith('/beliefs.html');
-    const title=beliefsPage?site.beliefs_title:site.home_title;
-    if(typeof title==='string'&&title)document.title=title;
-    const description=beliefsPage?site.beliefs_description:site.home_description;
-    if(typeof description==='string'){
-      const meta=one('meta[name="description"]'); if(meta)meta.content=description;
+    const homePage=location.pathname==='/' || location.pathname.endsWith('/index.html');
+    if(homePage || beliefsPage){
+      const title=beliefsPage?site.beliefs_title:site.home_title;
+      const description=beliefsPage?site.beliefs_description:site.home_description;
+      if(typeof title==='string'&&title)document.title=title;
+      if(typeof description==='string'&&description){const meta=one('meta[name="description"]');if(meta)meta.content=description;}
+      const socialTitle=beliefsPage?title:(site.social_title||title);
+      const socialDescription=beliefsPage?description:(site.social_description||description);
+      if(typeof socialTitle==='string')all('meta[property="og:title"]').forEach(el=>el.content=socialTitle);
+      if(typeof socialDescription==='string')all('meta[property="og:description"]').forEach(el=>el.content=socialDescription);
     }
-    if(typeof site.social_title==='string')all('meta[property="og:title"]').forEach(el=>el.content=site.social_title);
-    if(typeof site.social_description==='string')all('meta[property="og:description"]').forEach(el=>el.content=site.social_description);
     const announce=data.announcement||{};
     firstText('.topbar-inner>span:first-child',announce.left);
     text('.topbar-inner>span:first-child .topline-star', '✳');

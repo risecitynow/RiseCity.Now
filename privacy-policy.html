@@ -21,7 +21,7 @@
   if (APP && (location.pathname !== '/' && location.pathname !== '/index.html' || location.search || location.hash)) return;
   const KEY = 'rise_analytics_consent_v1';
   const SAFE_URL = location.origin + (APP ? '/' : location.pathname);
-  const TITLE = APP ? 'Rise City Web App' : 'Rise City Website';
+  const TITLE = APP ? 'Rise City Web App' : "Privacy Policy | Rise City";
   const EVENTS = new Set(['coffee_booking_click','bible_study_click','app_launch_click','event_registration_click','app_download_click']);
   let started = false;
   let granted = false;
@@ -88,6 +88,9 @@
 
 </script>
 <!-- RISE_ANALYTICS_END -->
+<meta property="og:url" content="https://risecity.now/privacy-policy.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://risecity.now/assets/rise-city-social.jpg">
 </head><body class="page-legal" data-legal-title="Privacy Policy | Rise City" data-legal-description="How Rise City handles your information, including text messaging consent.">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="topline"><div class="wrap topbar-inner"><span>RISE UP AND WALK. <span class="topline-star">✳</span> ACTS 3:6</span><span>SHARING THE GOSPEL ALL OVER THE CITY</span></div></div>
